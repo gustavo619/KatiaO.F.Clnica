@@ -1,0 +1,3 @@
+
+  Clinica Estoque API  ::  ${application.version:v1}
+  --------------------------------------------------

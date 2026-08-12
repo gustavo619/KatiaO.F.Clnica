@@ -1,0 +1,1573 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Painel Inteligente de Estoque</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estoque.css">
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+
+  <aside class="sidebar">
+
+    <div class="logo">
+      <div>
+        <strong>Katia O.</strong>
+        <span>Controle de Estoque</span>
+      </div>
+    </div>
+
+    <nav class="menu">
+
+      <a href="#" class="active" data-view="dashboard">
+        <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-6h6v6"/></svg>
+        <span>Dashboard</span>
+      </a>
+
+      <a href="#" data-view="dashboard">
+        <svg viewBox="0 0 24 24"><path d="M21 8 12 3 3 8l9 5 9-5Z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg>
+        <span>Produtos</span>
+      </a>
+
+      <a href="#" data-view="entrada">
+        <svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg>
+        <span>Entradas</span>
+      </a>
+
+      <a href="#" data-view="saida">
+        <svg viewBox="0 0 24 24"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M4 19h16"/></svg>
+        <span>Saídas</span>
+      </a>
+
+      <a href="#" data-view="historico">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+        <span>Histórico</span>
+      </a>
+
+      <a href="#" data-view="validades">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9.5h18"/><path d="M8 3v3M16 3v3"/></svg>
+        <span>Controle de Validades</span>
+      </a>
+
+      <a href="#" data-view="pacientes">
+        <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.6-3.5 3-5.5 5.5-5.5s4.9 2 5.5 5.5"/><path d="M16.5 4.8c1.4.4 2.4 1.7 2.4 3.2s-1 2.8-2.4 3.2M18 14.3c1.9.6 3.2 2.3 3.6 5.7"/></svg>
+        <span>Pacientes</span>
+      </a>
+
+      <a href="#" data-view="agenda">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9.5h18"/><path d="M8 3v3M16 3v3"/><circle cx="8" cy="14" r="1.1"/><circle cx="12" cy="14" r="1.1"/><circle cx="16" cy="14" r="1.1"/></svg>
+        <span>Agenda</span>
+      </a>
+
+      <a href="#" data-view="relatorios">
+        <svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M9.5 13.5v3M12 11.5v5M14.5 15v2"/></svg>
+        <span>Relatórios</span>
+      </a>
+
+      <a href="#">
+        <svg viewBox="0 0 24 24"><circle cx="8.5" cy="8" r="3"/><path d="M2.5 19.5c.6-3.2 2.8-5 6-5s5.4 1.8 6 5"/><circle cx="17.5" cy="9" r="2.2"/><path d="M15.7 13.3c2.4.4 3.9 2 4.4 4.9"/></svg>
+        <span>Usuários</span>
+      </a>
+
+      <a href="#" data-view="configuracoes">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>
+        <span>Configurações</span>
+      </a>
+
+    </nav>
+
+  </aside>
+
+  <!-- MAIN -->
+
+  <main class="main">
+
+    <!-- TOPBAR -->
+
+    <div class="topbar">
+
+      <div>
+        <h1>Painel Inteligente</h1>
+        <p class="subtitle">
+          Controle completo de mercadorias
+        </p>
+      </div>
+
+      <div class="topbar-right">
+
+        <div class="search-box">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="text" id="campo-busca" placeholder="Buscar produto...">
+        </div>
+
+        <button class="btn btn-alt btn-icon-only" id="btn-tema-topbar" title="Mudar tema">
+          <svg viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg>
+        </button>
+
+        <div class="user" id="usuario-logado">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c.8-4 3.6-6 7.5-6s6.7 2 7.5 6"/></svg>
+          Gustavo
+        </div>
+
+        <button class="btn btn-alt btn-logout" id="btn-logout" title="Sair">
+          <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+          Sair
+        </button>
+
+      </div>
+
+    </div>
+
+    <div id="view-dashboard" class="view">
+
+    <!-- CARDS -->
+
+    <section class="cards">
+
+      <div class="card gradient-blue">
+        <div class="card-info">
+          <h3>Total Produtos</h3>
+          <p id="card-total-produtos">—</p>
+        </div>
+
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 8 12 3 3 8l9 5 9-5Z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg>
+        </div>
+      </div>
+
+      <div class="card gradient-red">
+        <div class="card-info">
+          <h3>Estoque Baixo</h3>
+          <p id="card-itens-baixa">—</p>
+        </div>
+
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 2.5 17.5a1.7 1.7 0 0 0 1.5 2.6h16a1.7 1.7 0 0 0 1.5-2.6L13.7 3.9a1.7 1.7 0 0 0-3.4 0Z"/></svg>
+        </div>
+      </div>
+
+      <div class="card gradient-green">
+        <div class="card-info">
+          <h3>Entradas do Mês</h3>
+          <p id="card-entradas-mes">—</p>
+        </div>
+
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg>
+        </div>
+      </div>
+
+      <div class="card gradient-purple">
+        <div class="card-info">
+          <h3>Valor em Estoque</h3>
+          <p id="card-valor-estoque">—</p>
+        </div>
+
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2v20"/><path d="M17 5.5H9.5a3 3 0 0 0 0 6h5a3 3 0 0 1 0 6H6"/></svg>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- CARDS DE CLÍNICA (Pacientes + Consultas) -->
+
+    <section class="cards" style="margin-bottom:28px;">
+
+      <div class="card gradient-blue">
+        <div class="card-info">
+          <h3>Pacientes</h3>
+          <p id="card-total-pacientes">—</p>
+        </div>
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.6-3.5 3-5.5 5.5-5.5s4.9 2 5.5 5.5"/><path d="M16.5 4.8c1.4.4 2.4 1.7 2.4 3.2s-1 2.8-2.4 3.2M18 14.3c1.9.6 3.2 2.3 3.6 5.7"/></svg>
+        </div>
+      </div>
+
+      <div class="card gradient-green">
+        <div class="card-info">
+          <h3>Consultas Hoje</h3>
+          <p id="card-consultas-hoje">—</p>
+        </div>
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9.5h18"/><path d="M8 3v3M16 3v3"/></svg>
+        </div>
+      </div>
+
+      <div class="card gradient-purple">
+        <div class="card-info">
+          <h3>Consultas do Mês</h3>
+          <p id="card-consultas-mes">—</p>
+        </div>
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M21 19H3"/></svg>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- CARDS DE VALIDADE -->
+
+    <section class="cards" id="cards-validade">
+
+      <div class="card gradient-red">
+        <div class="card-info">
+          <h3>Vencidos</h3>
+          <p id="card-vencidos">—</p>
+        </div>
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m0-6-6 6"/></svg>
+        </div>
+      </div>
+
+      <div class="card gradient-purple">
+        <div class="card-info">
+          <h3>Vence em até 30 dias</h3>
+          <p id="card-vence-30">—</p>
+        </div>
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+        </div>
+      </div>
+
+      <div class="card gradient-blue">
+        <div class="card-info">
+          <h3>Vence em até 60 dias</h3>
+          <p id="card-vence-60">—</p>
+        </div>
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9.5h18"/><path d="M8 3v3M16 3v3"/></svg>
+        </div>
+      </div>
+
+      <div class="card gradient-green">
+        <div class="card-info">
+          <h3>Vence em até 90 dias</h3>
+          <p id="card-vence-90">—</p>
+        </div>
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9.5h18"/><path d="M8 3v3M16 3v3"/></svg>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ALERTAS -->
+
+    <section class="alerts" id="secao-alertas">
+      <!-- preenchido dinamicamente por js/app.js -->
+    </section>
+
+    <!-- TABELA -->
+
+    <section class="table-section">
+
+      <div class="table-header">
+
+        <div>
+          <h2>Produtos Cadastrados</h2>
+          <p class="table-subtitle">
+            Gerencie todos os produtos do estoque
+          </p>
+        </div>
+
+        <button class="btn" id="btn-novo-produto">
+          + Novo Produto
+        </button>
+
+      </div>
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>Produto</th>
+            <th>Categoria</th>
+            <th>Quantidade</th>
+            <th>Status</th>
+            <th>Preço</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+
+        <tbody id="tabela-produtos-body">
+
+          <tr>
+            <td>Disjuntor Hydra</td>
+            <td>Elétrica</td>
+            <td>48</td>
+
+            <td>
+              <span class="status status-ok">
+                Em estoque
+              </span>
+            </td>
+
+            <td>R$ 39,90</td>
+
+            <td class="actions">
+              ✏️ 🗑️
+            </td>
+          </tr>
+
+          <tr>
+            <td>Lâmpada LED</td>
+            <td>Iluminação</td>
+            <td>5</td>
+
+            <td>
+              <span class="status status-low">
+                Baixo
+              </span>
+            </td>
+
+            <td>R$ 14,50</td>
+
+            <td class="actions">
+              ✏️ 🗑️
+            </td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </section>
+
+    <!-- GRAFICOS -->
+
+    <section class="charts-grid">
+
+      <div class="table-section">
+
+        <div class="table-header">
+          <h2>Fluxo de Entrada e Saída</h2>
+        </div>
+
+        <div class="chart-container">
+          <canvas id="fluxoChart"></canvas>
+        </div>
+
+      </div>
+
+      <div class="table-section">
+
+        <div class="table-header">
+          <h2>Produtos Mais Vendidos</h2>
+        </div>
+
+        <div class="chart-container">
+          <canvas id="vendasChart"></canvas>
+        </div>
+
+      </div>
+
+      <div class="table-section">
+
+        <div class="table-header">
+          <h2>Fluxo Mensal (12 meses)</h2>
+        </div>
+
+        <div class="chart-container">
+          <canvas id="fluxoMensalChart"></canvas>
+        </div>
+
+      </div>
+
+      <div class="table-section">
+
+        <div class="table-header">
+          <h2>Produtos Menos Vendidos</h2>
+        </div>
+
+        <div class="chart-container">
+          <canvas id="menosVendidosChart"></canvas>
+        </div>
+
+      </div>
+
+      <div class="table-section">
+
+        <div class="table-header">
+          <h2>Valor em Estoque por Categoria</h2>
+        </div>
+
+        <div class="chart-container">
+          <canvas id="valorCategoriaChart"></canvas>
+        </div>
+
+      </div>
+
+      <div class="table-section">
+
+        <div class="table-header">
+          <h2>Quantidade em Estoque por Categoria</h2>
+        </div>
+
+        <div class="chart-container">
+          <canvas id="estoqueCategoriaChart"></canvas>
+        </div>
+
+      </div>
+
+      <div class="table-section">
+
+        <div class="table-header">
+          <h2>Próximos do Vencimento</h2>
+        </div>
+
+        <div class="chart-container">
+          <canvas id="vencimentoChart"></canvas>
+        </div>
+
+      </div>
+
+      <div class="table-section">
+
+        <div class="table-header">
+          <h2>Consultas por Mês</h2>
+        </div>
+
+        <div class="chart-container">
+          <canvas id="consultasMesChart"></canvas>
+        </div>
+
+      </div>
+
+      <div class="table-section">
+
+        <div class="table-header">
+          <h2>Consultas por Especialidade</h2>
+        </div>
+
+        <div class="chart-container">
+          <canvas id="consultasEspecialidadeChart"></canvas>
+        </div>
+
+      </div>
+
+      <div class="table-section">
+
+        <div class="table-header">
+          <h2>Produtos Mais Utilizados em Consultas</h2>
+        </div>
+
+        <div class="chart-container">
+          <canvas id="produtosUtilizadosChart"></canvas>
+        </div>
+
+      </div>
+
+    </section>
+
+    </div> <!-- /view-dashboard -->
+
+    <!-- ENTRADA DE ESTOQUE -->
+
+    <div id="view-entrada" class="view view-oculta">
+
+      <section class="table-section">
+
+        <div class="table-header">
+          <div>
+            <h2>Registrar Entrada de Estoque</h2>
+            <p class="table-subtitle">Cria um novo lote e dá entrada na quantidade informada</p>
+          </div>
+        </div>
+
+        <form id="form-entrada">
+
+          <div class="form-group row">
+            <div>
+              <label>Produto</label>
+              <select id="entrada-produto" required></select>
+            </div>
+            <div>
+              <label>Quantidade</label>
+              <input type="number" id="entrada-quantidade" min="1" required>
+            </div>
+          </div>
+
+          <div class="form-group row">
+            <div>
+              <label>Número do Lote</label>
+              <input type="text" id="entrada-lote" required>
+            </div>
+            <div>
+              <label>Data de Validade</label>
+              <input type="date" id="entrada-validade" required>
+            </div>
+          </div>
+
+          <div class="form-group row">
+            <div>
+              <label>Data de Fabricação (opcional)</label>
+              <input type="date" id="entrada-fabricacao">
+            </div>
+            <div>
+              <label>Fabricante</label>
+              <input type="text" id="entrada-fabricante" required>
+            </div>
+          </div>
+
+          <div class="form-group row">
+            <div>
+              <label>Fornecedor</label>
+              <input type="text" id="entrada-fornecedor">
+            </div>
+            <div>
+              <label>Registro ANVISA (opcional)</label>
+              <input type="text" id="entrada-anvisa">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Valor de Compra (unitário, R$)</label>
+            <input type="number" id="entrada-valor" step="0.01" min="0" required>
+          </div>
+
+          <div class="form-group">
+            <label>Observação (opcional)</label>
+            <input type="text" id="entrada-motivo" placeholder="Reposição de estoque">
+          </div>
+
+          <div class="modal-actions">
+            <button type="submit" class="btn" id="btn-registrar-entrada">Registrar Entrada</button>
+          </div>
+
+        </form>
+
+      </section>
+
+    </div>
+
+    <!-- SAÍDA DE ESTOQUE -->
+
+    <div id="view-saida" class="view view-oculta">
+
+      <section class="table-section">
+
+        <div class="table-header">
+          <div>
+            <h2>Registrar Saída de Estoque</h2>
+            <p class="table-subtitle">Dá baixa no estoque (consome os lotes mais próximos do vencimento primeiro)</p>
+          </div>
+        </div>
+
+        <form id="form-saida">
+
+          <div class="form-group row">
+            <div>
+              <label>Produto</label>
+              <select id="saida-produto" required></select>
+            </div>
+            <div>
+              <label>Quantidade</label>
+              <input type="number" id="saida-quantidade" min="1" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Paciente (opcional)</label>
+            <select id="saida-paciente">
+              <option value="">— Não vincular a um paciente —</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Observação (opcional)</label>
+            <input type="text" id="saida-motivo" placeholder="Uso em atendimento">
+          </div>
+
+          <div class="modal-actions">
+            <button type="submit" class="btn" id="btn-registrar-saida">Registrar Saída</button>
+          </div>
+
+        </form>
+
+      </section>
+
+    </div>
+
+    <!-- HISTÓRICO DE MOVIMENTAÇÕES -->
+
+    <div id="view-historico" class="view view-oculta">
+
+      <section class="table-section">
+
+        <div class="table-header">
+          <div>
+            <h2>Histórico de Movimentações</h2>
+            <p class="table-subtitle">Entradas e saídas registradas no estoque</p>
+          </div>
+        </div>
+
+        <div class="form-group row" style="margin-bottom:24px;">
+          <div>
+            <label>Produto</label>
+            <select id="historico-filtro-produto">
+              <option value="">Todos os produtos</option>
+            </select>
+          </div>
+          <div>
+            <label>Tipo</label>
+            <select id="historico-filtro-tipo">
+              <option value="">Entradas e saídas</option>
+              <option value="ENTRADA">Somente entradas</option>
+              <option value="SAIDA">Somente saídas</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group row" style="margin-bottom:24px;">
+          <div>
+            <label>De</label>
+            <input type="date" id="historico-filtro-inicio">
+          </div>
+          <div>
+            <label>Até</label>
+            <input type="date" id="historico-filtro-fim">
+          </div>
+        </div>
+
+        <div class="modal-actions" style="justify-content:flex-start; margin-bottom:10px;">
+          <button type="button" class="btn" id="btn-filtrar-historico">Filtrar</button>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Data</th>
+              <th>Tipo</th>
+              <th>Produto</th>
+              <th>Quantidade</th>
+              <th>Usuário</th>
+              <th>Paciente</th>
+              <th>Valor</th>
+              <th>Observação</th>
+            </tr>
+          </thead>
+          <tbody id="tabela-historico-body"></tbody>
+        </table>
+
+      </section>
+
+    </div>
+
+    <!-- RELATÓRIOS -->
+
+    <div id="view-relatorios" class="view view-oculta">
+
+      <section class="table-section">
+
+        <div class="table-header">
+          <div>
+            <h2>Relatórios</h2>
+            <p class="table-subtitle">Vendas, custos e lucro estimado por período</p>
+          </div>
+          <div style="display:flex; gap:12px;">
+            <button class="btn btn-alt" id="btn-exportar-pdf"><svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;vertical-align:-2px;margin-right:4px;"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg>PDF</button>
+            <button class="btn btn-alt" id="btn-exportar-excel"><svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;vertical-align:-2px;margin-right:4px;"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg>Excel</button>
+          </div>
+        </div>
+
+        <div class="filtros-periodo">
+          <button class="btn btn-alt periodo-btn periodo-ativo" data-periodo="HOJE">Hoje</button>
+          <button class="btn btn-alt periodo-btn" data-periodo="SETE_DIAS">7 dias</button>
+          <button class="btn btn-alt periodo-btn" data-periodo="TRINTA_DIAS">30 dias</button>
+          <button class="btn btn-alt periodo-btn" data-periodo="NOVENTA_DIAS">90 dias</button>
+          <button class="btn btn-alt periodo-btn" data-periodo="PERSONALIZADO">Personalizado</button>
+        </div>
+
+        <div class="form-group row" id="relatorio-periodo-personalizado" style="display:none;">
+          <div>
+            <label>De</label>
+            <input type="date" id="relatorio-data-inicio">
+          </div>
+          <div>
+            <label>Até</label>
+            <input type="date" id="relatorio-data-fim">
+          </div>
+        </div>
+
+        <p class="table-subtitle" id="relatorio-periodo-label" style="margin-bottom:20px;"></p>
+
+        <div class="destaques-grid" id="relatorio-resumo-cards"></div>
+
+        <h2 class="relatorio-subsecao-titulo">Destaques do período</h2>
+        <div class="destaques-grid" id="relatorio-destaques"></div>
+
+        <h2 class="relatorio-subsecao-titulo">Detalhamento por produto</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Produto</th>
+              <th>Qtd. vendida</th>
+              <th>Faturado</th>
+              <th>Custo</th>
+              <th>Lucro</th>
+              <th>Margem</th>
+            </tr>
+          </thead>
+          <tbody id="tabela-relatorio-itens"></tbody>
+        </table>
+
+      </section>
+
+    </div>
+
+    <!-- CONTROLE DE VALIDADES -->
+
+    <div id="view-validades" class="view view-oculta">
+
+      <section class="table-section">
+
+        <div class="table-header">
+          <div>
+            <h2>Controle de Validades</h2>
+            <p class="table-subtitle">Todos os lotes, ordenados por vencimento</p>
+          </div>
+        </div>
+
+        <div class="form-group row" style="margin-bottom:24px;">
+          <div>
+            <label>Pesquisar (produto ou lote)</label>
+            <input type="text" id="validades-busca" placeholder="Ex.: Dipirona ou DIP001">
+          </div>
+          <div>
+            <label>Status</label>
+            <select id="validades-filtro-status">
+              <option value="">Todos</option>
+              <option value="VERDE">🟢 Mais de 90 dias</option>
+              <option value="AMARELO">🟡 Até 90 dias</option>
+              <option value="LARANJA">🟠 Até 30 dias</option>
+              <option value="VERMELHO">🔴 Vencido</option>
+            </select>
+          </div>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Produto</th>
+              <th>Lote</th>
+              <th>Fabricante</th>
+              <th>Qtd. disponível</th>
+              <th class="ordenavel" id="th-ordenar-validade">Validade ⇅</th>
+              <th>Dias restantes</th>
+              <th>Status</th>
+              <th>Ação</th>
+            </tr>
+          </thead>
+          <tbody id="tabela-validades-body"></tbody>
+        </table>
+
+      </section>
+
+    </div>
+
+    <!-- PACIENTES -->
+
+    <div id="view-pacientes" class="view view-oculta">
+
+      <section class="table-section">
+
+        <div class="table-header">
+          <div>
+            <h2>Pacientes</h2>
+            <p class="table-subtitle">Cadastro completo de pacientes da clínica</p>
+          </div>
+          <button class="btn" id="btn-novo-paciente">+ Novo Paciente</button>
+        </div>
+
+        <div class="form-group row" style="margin-bottom:24px;">
+          <div>
+            <label>Pesquisar (nome ou CPF)</label>
+            <input type="text" id="pacientes-busca" placeholder="Ex.: Mariana ou 111.222.333-44">
+          </div>
+          <div>
+            <label>Status</label>
+            <select id="pacientes-filtro-status">
+              <option value="">Todos</option>
+              <option value="true">Ativos</option>
+              <option value="false">Inativos</option>
+            </select>
+          </div>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Nome</th>
+              <th>CPF</th>
+              <th>Telefone/Celular</th>
+              <th>Convênio</th>
+              <th>Status</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="tabela-pacientes-body"></tbody>
+        </table>
+
+        <div class="paginacao">
+          <button class="btn btn-alt" id="btn-pagina-anterior">← Anterior</button>
+          <span id="paginacao-info">Página 1</span>
+          <button class="btn btn-alt" id="btn-pagina-proxima">Próxima →</button>
+        </div>
+
+      </section>
+
+    </div>
+
+    <!-- AGENDA -->
+
+    <div id="view-agenda" class="view view-oculta">
+
+      <div class="table-header">
+        <div>
+          <h2>Agenda de Consultas</h2>
+          <p class="table-subtitle" id="agenda-periodo-label"></p>
+        </div>
+        <button class="btn" id="btn-nova-consulta-agenda">+ Nova Consulta</button>
+      </div>
+
+      <div class="filtros-periodo" style="justify-content:space-between; align-items:center;">
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-alt periodo-btn" id="agenda-modo-dia" data-modo="dia">Dia</button>
+          <button class="btn btn-alt periodo-btn" id="agenda-modo-semana" data-modo="semana">Semana</button>
+          <button class="btn btn-alt periodo-btn" id="agenda-modo-mes" data-modo="mes">Mês</button>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <button class="btn btn-alt" id="agenda-anterior">← Anterior</button>
+          <button class="btn btn-alt" id="agenda-hoje">Hoje</button>
+          <button class="btn btn-alt" id="agenda-proximo">Próximo →</button>
+        </div>
+      </div>
+
+      <div id="agenda-grade" class="agenda-grade"></div>
+
+    </div>
+
+    <!-- MODAL: NOVA CONSULTA RÁPIDA (AGENDA) -->
+
+    <div class="modal-overlay" id="modal-agenda-consulta">
+      <div class="modal">
+        <h2 id="modal-agenda-titulo">Nova Consulta</h2>
+        <form id="form-agenda-consulta">
+          <div class="form-group">
+            <label>Paciente</label>
+            <select id="agenda-consulta-paciente" required></select>
+          </div>
+          <div class="form-group">
+            <label>Profissional</label>
+            <select id="agenda-consulta-medico" required></select>
+          </div>
+          <div class="form-group row">
+            <div><label>Data</label><input type="date" id="agenda-consulta-data" required></div>
+            <div><label>Horário</label><input type="time" id="agenda-consulta-horario" required></div>
+          </div>
+          <div class="form-group row">
+            <div><label>Especialidade</label><input type="text" id="agenda-consulta-especialidade"></div>
+            <div><label>Tipo de Atendimento</label><input type="text" id="agenda-consulta-tipo"></div>
+          </div>
+          <div class="form-group" id="agenda-consulta-status-wrapper" style="display:none;">
+            <label>Status</label>
+            <select id="agenda-consulta-status">
+              <option value="AGENDADA">Agendada</option>
+              <option value="REALIZADA">Realizada</option>
+              <option value="CANCELADA">Cancelada</option>
+            </select>
+          </div>
+          <div class="modal-actions">
+            <button type="button" class="btn btn-alt" id="btn-cancelar-agenda-consulta">Fechar</button>
+            <button type="button" class="btn btn-alt" id="btn-cancelar-consulta-agenda" style="display:none; background:var(--danger-bg); color:var(--danger);">Cancelar Consulta</button>
+            <button type="submit" class="btn" id="btn-salvar-agenda-consulta">Salvar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- HISTÓRICO CLÍNICO (TIMELINE) -->
+
+    <div id="view-historico-clinico" class="view view-oculta">
+
+      <section class="table-section">
+
+        <div class="table-header">
+          <div>
+            <button class="btn btn-alt" id="btn-voltar-pacientes" style="margin-bottom:12px;">← Voltar para Pacientes</button>
+            <h2 id="timeline-paciente-nome">Histórico Clínico</h2>
+            <p class="table-subtitle">Consultas mais recentes primeiro</p>
+          </div>
+          <button class="btn" id="btn-nova-consulta">+ Nova Consulta</button>
+        </div>
+
+        <div id="timeline-consultas"></div>
+
+      </section>
+
+    </div>
+
+    <!-- CONFIGURAÇÕES -->
+
+    <div id="view-configuracoes" class="view view-oculta">
+
+      <section class="config-page">
+
+        <!-- Cabeçalho -->
+        <div class="config-header">
+          <div>
+            <h2>⚙️ Configurações</h2>
+            <p class="table-subtitle">Personalize sua experiência no sistema</p>
+          </div>
+          <span class="config-versao-badge">v1.0.0</span>
+        </div>
+
+        <!-- APARÊNCIA -->
+        <div class="config-grupo">
+          <h3 class="config-grupo-titulo">🎨 Aparência</h3>
+
+          <div class="config-linha">
+            <div class="config-linha-info">
+              <strong>Tema</strong>
+              <span>Alterne entre o modo claro e escuro</span>
+            </div>
+            <div class="config-tema-btns">
+              <button class="config-tema-btn ativo" id="tema-claro" title="Tema claro">☀️ Claro</button>
+              <button class="config-tema-btn" id="tema-escuro" title="Tema escuro">🌙 Escuro</button>
+            </div>
+          </div>
+
+          <div class="config-linha">
+            <div class="config-linha-info">
+              <strong>Modo compacto</strong>
+              <span>Reduz espaçamentos para exibir mais informações</span>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="cfg-compacto">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+        </div>
+
+        <!-- IDIOMA -->
+        <div class="config-grupo">
+          <h3 class="config-grupo-titulo">🌐 Idioma</h3>
+
+          <div class="config-linha">
+            <div class="config-linha-info">
+              <strong>Idioma da interface</strong>
+              <span>Selecione o idioma de exibição</span>
+            </div>
+            <select class="config-select" id="cfg-idioma">
+              <option value="pt-BR">🇧🇷 Português (Brasil)</option>
+              <option value="en-US">🇺🇸 English (US)</option>
+              <option value="es">🇪🇸 Español</option>
+            </select>
+          </div>
+
+          <div class="config-linha">
+            <div class="config-linha-info">
+              <strong>Formato de data</strong>
+              <span>Como as datas são exibidas no sistema</span>
+            </div>
+            <select class="config-select" id="cfg-formato-data">
+              <option value="dd/MM/yyyy">DD/MM/AAAA (padrão BR)</option>
+              <option value="MM/dd/yyyy">MM/DD/AAAA (padrão EUA)</option>
+              <option value="yyyy-MM-dd">AAAA-MM-DD (ISO)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- NOTIFICAÇÕES -->
+        <div class="config-grupo">
+          <h3 class="config-grupo-titulo">🔔 Notificações</h3>
+
+          <div class="config-linha">
+            <div class="config-linha-info">
+              <strong>Ativar notificações</strong>
+              <span>Exibe alertas e toasts em tempo real</span>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="cfg-notificacoes" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="config-linha">
+            <div class="config-linha-info">
+              <strong>Alertas de estoque baixo</strong>
+              <span>Notifica quando um produto atingir o estoque mínimo</span>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="cfg-alerta-estoque" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="config-linha">
+            <div class="config-linha-info">
+              <strong>Alertas de vencimento</strong>
+              <span>Notifica sobre lotes próximos do vencimento</span>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="cfg-alerta-vencimento" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="config-linha">
+            <div class="config-linha-info">
+              <strong>Duração dos toasts</strong>
+              <span>Tempo (em segundos) que as notificações ficam visíveis</span>
+            </div>
+            <select class="config-select" id="cfg-duracao-toast">
+              <option value="2000">2 segundos</option>
+              <option value="4000" selected>4 segundos (padrão)</option>
+              <option value="6000">6 segundos</option>
+              <option value="10000">10 segundos</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- CONTA -->
+        <div class="config-grupo">
+          <h3 class="config-grupo-titulo">👤 Conta</h3>
+
+          <div class="config-linha">
+            <div class="config-linha-info">
+              <strong id="cfg-nome-usuario">—</strong>
+              <span id="cfg-email-usuario">—</span>
+            </div>
+            <span class="config-badge" id="cfg-role-usuario">—</span>
+          </div>
+
+          <div class="config-linha">
+            <div class="config-linha-info">
+              <strong>Alterar senha</strong>
+              <span>Atualize sua senha de acesso</span>
+            </div>
+            <button class="btn btn-alt config-btn-acao" id="btn-alterar-senha">Alterar senha</button>
+          </div>
+
+          <div class="config-linha">
+            <div class="config-linha-info">
+              <strong>Sair do sistema</strong>
+              <span>Encerrar a sessão atual</span>
+            </div>
+            <button class="btn btn-alt config-btn-acao" id="btn-logout-config">🚪 Sair</button>
+          </div>
+        </div>
+
+        <!-- PREFERÊNCIAS DE EXIBIÇÃO -->
+        <div class="config-grupo">
+          <h3 class="config-grupo-titulo">📋 Preferências de Exibição</h3>
+
+          <div class="config-linha">
+            <div class="config-linha-info">
+              <strong>Itens por página (tabelas)</strong>
+              <span>Quantos registros exibir por página nas listagens</span>
+            </div>
+            <select class="config-select" id="cfg-itens-pagina">
+              <option value="5">5 itens</option>
+              <option value="10" selected>10 itens (padrão)</option>
+              <option value="20">20 itens</option>
+              <option value="50">50 itens</option>
+            </select>
+          </div>
+
+          <div class="config-linha">
+            <div class="config-linha-info">
+              <strong>Atualização automática do dashboard</strong>
+              <span>Recarregar os indicadores automaticamente</span>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="cfg-auto-refresh">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="config-linha" id="linha-intervalo-refresh" style="display:none;">
+            <div class="config-linha-info">
+              <strong>Intervalo de atualização</strong>
+              <span>A cada quantos minutos o dashboard será atualizado</span>
+            </div>
+            <select class="config-select" id="cfg-intervalo-refresh">
+              <option value="1">1 minuto</option>
+              <option value="5" selected>5 minutos</option>
+              <option value="10">10 minutos</option>
+              <option value="30">30 minutos</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- VERSÃO / AJUDA / SOBRE -->
+        <div class="config-grupo">
+          <h3 class="config-grupo-titulo">ℹ️ Sistema</h3>
+
+          <div class="config-linha">
+            <div class="config-linha-info">
+              <strong>Clínica Estoque</strong>
+              <span>Sistema de controle de estoque para clínicas de estética e enfermagem</span>
+            </div>
+            <span class="config-versao-badge">v1.0.0</span>
+          </div>
+
+          <div class="config-linha">
+            <div class="config-linha-info">
+              <strong>Tecnologias</strong>
+              <span>Java 21 · Spring Boot 3 · MySQL · HTML/CSS/JS</span>
+            </div>
+          </div>
+
+          <div class="config-linha">
+            <div class="config-linha-info">
+              <strong>Ajuda</strong>
+              <span>Dúvidas sobre o uso do sistema</span>
+            </div>
+            <button class="btn btn-alt config-btn-acao" id="btn-ajuda">📖 Ver ajuda</button>
+          </div>
+
+          <div class="config-linha">
+            <div class="config-linha-info">
+              <strong>Limpar configurações</strong>
+              <span>Restaurar todas as preferências para os valores padrão</span>
+            </div>
+            <button class="btn btn-alt config-btn-acao" id="btn-resetar-config">🔄 Restaurar padrões</button>
+          </div>
+        </div>
+
+        <div class="config-salvo" id="config-salvo-msg" style="display:none;">
+          ✅ Configurações salvas automaticamente.
+        </div>
+
+      </section>
+
+    </div>
+
+  </main>
+
+  <!-- MODAL -->
+
+  <div class="modal-overlay" id="modal-produto">
+
+    <div class="modal">
+
+      <h2 id="modal-titulo">Cadastrar Novo Produto</h2>
+
+      <form id="form-produto">
+
+        <input type="hidden" id="produto-id">
+
+        <div class="form-group">
+          <label>Nome do Produto</label>
+          <input type="text" id="campo-nome" required>
+        </div>
+
+        <div class="form-group row">
+
+          <div>
+            <label>Categoria</label>
+            <select id="campo-categoria" required>
+              <option value="INJETAVEIS">Injetáveis</option>
+              <option value="MATERIAL_DESCARTAVEL">Material Descartável</option>
+              <option value="HIGIENE_LIMPEZA">Higiene/Limpeza</option>
+              <option value="MEDICAMENTOS">Medicamentos</option>
+              <option value="COSMETICOS">Cosméticos</option>
+            </select>
+          </div>
+
+          <div>
+            <label>Unidade de Medida</label>
+            <select id="campo-unidade" required>
+              <option value="UN">Unidade (UN)</option>
+              <option value="CX">Caixa (CX)</option>
+              <option value="PCT">Pacote (PCT)</option>
+              <option value="ML">Mililitro (ML)</option>
+              <option value="L">Litro (L)</option>
+            </select>
+          </div>
+
+        </div>
+
+        <div class="form-group row">
+
+          <div>
+            <label>Estoque Mínimo</label>
+            <input type="number" id="campo-estoque-minimo" min="0" value="0" required>
+          </div>
+
+          <div>
+            <label>Valor Unitário (R$)</label>
+            <input type="number" id="campo-valor-unitario" step="0.01" min="0" value="0" required>
+          </div>
+
+        </div>
+
+        <div class="modal-actions">
+
+          <button type="button" class="btn btn-alt" id="btn-cancelar-produto">
+            Cancelar
+          </button>
+
+          <button type="submit" class="btn" id="btn-salvar-produto">
+            Salvar Produto
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+
+  <!-- MODAL: VISUALIZAR LOTE -->
+
+  <div class="modal-overlay" id="modal-lote">
+
+    <div class="modal">
+
+      <h2>Detalhes do Lote</h2>
+
+      <div id="conteudo-modal-lote" class="lote-detalhes"></div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-alt" id="btn-fechar-modal-lote">Fechar</button>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- MODAL: CADASTRO/EDIÇÃO DE PACIENTE -->
+
+  <div class="modal-overlay" id="modal-paciente">
+
+    <div class="modal modal-grande">
+
+      <h2 id="modal-paciente-titulo">Cadastrar Novo Paciente</h2>
+
+      <form id="form-paciente">
+
+        <input type="hidden" id="paciente-id">
+
+        <h3 class="modal-secao-titulo">Dados Pessoais</h3>
+
+        <div class="form-group">
+          <label>Nome Completo</label>
+          <input type="text" id="paciente-nome" required>
+        </div>
+
+        <div class="form-group row">
+          <div><label>CPF</label><input type="text" id="paciente-cpf" placeholder="000.000.000-00"></div>
+          <div><label>RG</label><input type="text" id="paciente-rg"></div>
+        </div>
+
+        <div class="form-group row">
+          <div><label>Data de Nascimento</label><input type="date" id="paciente-nascimento"></div>
+          <div>
+            <label>Sexo</label>
+            <select id="paciente-sexo">
+              <option value="">Selecione</option>
+              <option value="MASCULINO">Masculino</option>
+              <option value="FEMININO">Feminino</option>
+              <option value="OUTRO">Outro</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Estado Civil</label>
+          <select id="paciente-estado-civil">
+            <option value="">Selecione</option>
+            <option value="SOLTEIRO">Solteiro(a)</option>
+            <option value="CASADO">Casado(a)</option>
+            <option value="DIVORCIADO">Divorciado(a)</option>
+            <option value="VIUVO">Viúvo(a)</option>
+            <option value="UNIAO_ESTAVEL">União estável</option>
+          </select>
+        </div>
+
+        <h3 class="modal-secao-titulo">Contato</h3>
+
+        <div class="form-group row">
+          <div><label>Telefone</label><input type="text" id="paciente-telefone"></div>
+          <div><label>Celular</label><input type="text" id="paciente-celular"></div>
+        </div>
+
+        <div class="form-group">
+          <label>E-mail</label>
+          <input type="email" id="paciente-email">
+        </div>
+
+        <h3 class="modal-secao-titulo">Endereço</h3>
+
+        <div class="form-group">
+          <label>Endereço Completo</label>
+          <input type="text" id="paciente-endereco" placeholder="Rua, número, bairro">
+        </div>
+
+        <div class="form-group row">
+          <div><label>Cidade</label><input type="text" id="paciente-cidade"></div>
+          <div><label>Estado (UF)</label><input type="text" id="paciente-estado" maxlength="2"></div>
+        </div>
+
+        <div class="form-group">
+          <label>CEP</label>
+          <input type="text" id="paciente-cep" placeholder="00000-000">
+        </div>
+
+        <h3 class="modal-secao-titulo">Convênio</h3>
+
+        <div class="form-group row">
+          <div><label>Convênio</label><input type="text" id="paciente-convenio"></div>
+          <div><label>Número da Carteirinha</label><input type="text" id="paciente-carteirinha"></div>
+        </div>
+
+        <h3 class="modal-secao-titulo">Saúde</h3>
+
+        <div class="form-group">
+          <label>Tipo Sanguíneo</label>
+          <select id="paciente-tipo-sanguineo">
+            <option value="">Selecione</option>
+            <option value="A_POSITIVO">A+</option>
+            <option value="A_NEGATIVO">A-</option>
+            <option value="B_POSITIVO">B+</option>
+            <option value="B_NEGATIVO">B-</option>
+            <option value="AB_POSITIVO">AB+</option>
+            <option value="AB_NEGATIVO">AB-</option>
+            <option value="O_POSITIVO">O+</option>
+            <option value="O_NEGATIVO">O-</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Alergias</label>
+          <input type="text" id="paciente-alergias" placeholder="Ex.: Dipirona, látex">
+        </div>
+
+        <div class="form-group">
+          <label>Doenças Pré-existentes</label>
+          <input type="text" id="paciente-doencas">
+        </div>
+
+        <div class="form-group">
+          <label>Contato de Emergência</label>
+          <input type="text" id="paciente-contato-emergencia" placeholder="Nome e telefone">
+        </div>
+
+        <h3 class="modal-secao-titulo">Observações</h3>
+
+        <div class="form-group">
+          <textarea id="paciente-observacoes" rows="3"></textarea>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-alt" id="btn-cancelar-paciente">Cancelar</button>
+          <button type="submit" class="btn" id="btn-salvar-paciente">Salvar Paciente</button>
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+
+  <!-- MODAL: NOVA CONSULTA -->
+
+  <div class="modal-overlay" id="modal-consulta">
+
+    <div class="modal modal-grande">
+
+      <h2>Registrar Consulta</h2>
+
+      <form id="form-consulta">
+
+        <h3 class="modal-secao-titulo">Dados Gerais</h3>
+
+        <div class="form-group row">
+          <div><label>Enfermeiro Responsável</label><select id="consulta-medico" required></select></div>
+          <div><label>Especialidade</label><input type="text" id="consulta-especialidade"></div>
+        </div>
+
+        <div class="form-group row">
+          <div><label>Tipo de Atendimento</label><input type="text" id="consulta-tipo-atendimento" placeholder="Ex.: Retorno, Primeira consulta"></div>
+          <div>
+            <label>Status</label>
+            <select id="consulta-status">
+              <option value="REALIZADA">Realizada</option>
+              <option value="AGENDADA">Agendada</option>
+              <option value="CANCELADA">Cancelada</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group row">
+          <div><label>Data</label><input type="date" id="consulta-data" required></div>
+          <div><label>Horário</label><input type="time" id="consulta-horario" required></div>
+        </div>
+
+        <h3 class="modal-secao-titulo">Anamnese</h3>
+
+        <div class="form-group"><label>Queixa Principal</label><input type="text" id="consulta-queixa"></div>
+        <div class="form-group"><label>História da Doença Atual</label><textarea id="consulta-historia" rows="2"></textarea></div>
+        <div class="form-group"><label>Sintomas</label><input type="text" id="consulta-sintomas"></div>
+
+        <h3 class="modal-secao-titulo">Avaliação</h3>
+
+        <div class="form-group row">
+          <div><label>Diagnóstico</label><input type="text" id="consulta-diagnostico"></div>
+          <div><label>CID</label><input type="text" id="consulta-cid" placeholder="Ex.: J11"></div>
+        </div>
+        <div class="form-group"><label>Observações Clínicas</label><textarea id="consulta-obs-clinicas" rows="2"></textarea></div>
+
+        <h3 class="modal-secao-titulo">Prescrição</h3>
+        <div id="lista-prescricoes" class="lista-dinamica"></div>
+        <button type="button" class="btn btn-alt btn-adicionar-linha" id="btn-add-prescricao">+ Adicionar Medicamento</button>
+
+        <h3 class="modal-secao-titulo">Exames</h3>
+        <div id="lista-exames" class="lista-dinamica"></div>
+        <button type="button" class="btn btn-alt btn-adicionar-linha" id="btn-add-exame">+ Adicionar Exame</button>
+
+        <div style="margin-top:14px; margin-bottom:16px;">
+          <label style="display:block; margin-bottom:8px; font-weight:600; font-size:13px; color:var(--gray-700);">Imagens dos exames (opcional)</label>
+          <input type="file" id="input-imagens-exame" accept="image/jpeg,image/png,image/jpg" multiple style="display:none;">
+          <button type="button" class="btn btn-alt" id="btn-anexar-imagem-exame">+ Adicionar imagem</button>
+          <div id="preview-imagens-exame" class="anexos-grid"></div>
+        </div>
+
+        <h3 class="modal-secao-titulo">Procedimentos</h3>
+        <div id="lista-procedimentos" class="lista-dinamica"></div>
+        <button type="button" class="btn btn-alt btn-adicionar-linha" id="btn-add-procedimento">+ Adicionar Procedimento</button>
+
+        <h3 class="modal-secao-titulo">Materiais Consumidos</h3>
+        <p class="table-subtitle" style="margin-bottom:10px;">Cada item retira automaticamente do estoque (lote mais próximo do vencimento).</p>
+        <div id="lista-materiais" class="lista-dinamica"></div>
+        <button type="button" class="btn btn-alt btn-adicionar-linha" id="btn-add-material">+ Adicionar Material</button>
+
+        <h3 class="modal-secao-titulo">Retorno</h3>
+        <div class="form-group row">
+          <div><label>Data de Retorno (opcional)</label><input type="date" id="consulta-data-retorno"></div>
+          <div><label>Recomendações</label><input type="text" id="consulta-recomendacoes"></div>
+        </div>
+
+        <h3 class="modal-secao-titulo">Observações</h3>
+        <div class="form-group"><textarea id="consulta-observacoes" rows="2"></textarea></div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-alt" id="btn-cancelar-consulta">Cancelar</button>
+          <button type="submit" class="btn" id="btn-salvar-consulta">Salvar Consulta</button>
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+
+  <!-- MODAL: VISUALIZAÇÃO AMPLIADA DE IMAGEM DE EXAME -->
+
+  <div class="modal-overlay" id="modal-imagem-exame">
+    <div class="modal" style="width:auto; max-width:90vw; padding:16px; text-align:center;">
+      <img id="modal-imagem-exame-src" src="" alt="Imagem do exame" style="max-width:100%; max-height:80vh; border-radius:10px; display:block; margin:0 auto 12px;">
+      <p id="modal-imagem-exame-nome" class="table-subtitle" style="margin-bottom:12px;"></p>
+      <button type="button" class="btn btn-alt" id="btn-fechar-imagem-exame">Fechar</button>
+    </div>
+  </div>
+
+  <!-- MODAL: ALTERAR SENHA -->
+
+  <div class="modal-overlay" id="modal-senha">
+    <div class="modal">
+      <h2>🔑 Alterar Senha</h2>
+      <form id="form-senha">
+        <div class="form-group">
+          <label>Senha Atual</label>
+          <input type="password" id="senha-atual" required placeholder="••••••••">
+        </div>
+        <div class="form-group">
+          <label>Nova Senha</label>
+          <input type="password" id="senha-nova" required placeholder="••••••••" minlength="6">
+        </div>
+        <div class="form-group">
+          <label>Confirmar Nova Senha</label>
+          <input type="password" id="senha-confirmar" required placeholder="••••••••" minlength="6">
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-alt" id="btn-cancelar-senha">Cancelar</button>
+          <button type="submit" class="btn">Salvar nova senha</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: AJUDA -->
+
+  <div class="modal-overlay" id="modal-ajuda">
+    <div class="modal modal-grande">
+      <h2>📖 Ajuda — Clínica Estoque</h2>
+      <div class="ajuda-conteudo">
+
+        <div class="ajuda-secao">
+          <h4>🏠 Dashboard</h4>
+          <p>O Dashboard exibe indicadores gerais do estoque e da clínica em tempo real. Os cards de vencimento mostram lotes com validade próxima e os gráficos acompanham o fluxo de entradas e saídas.</p>
+        </div>
+
+        <div class="ajuda-secao">
+          <h4>📦 Produtos</h4>
+          <p>Cadastre os produtos da clínica com categoria, unidade de medida, valor unitário e estoque mínimo. As quantidades são controladas pelos lotes — você não precisa informar a quantidade no cadastro do produto.</p>
+        </div>
+
+        <div class="ajuda-secao">
+          <h4>📥 Entradas</h4>
+          <p>Ao registrar uma entrada, um novo lote é criado automaticamente com as informações de fabricante, validade e fornecedor. O sistema gerencia o estoque por lote.</p>
+        </div>
+
+        <div class="ajuda-secao">
+          <h4>📤 Saídas</h4>
+          <p>O sistema consome automaticamente o lote com a validade mais próxima (FIFO), evitando desperdícios. Lotes vencidos nunca são consumidos.</p>
+        </div>
+
+        <div class="ajuda-secao">
+          <h4>🗓️ Controle de Validades</h4>
+          <p>Visualize todos os lotes ordenados por vencimento com indicadores de cores: 🟢 &gt;90 dias · 🟡 até 90 · 🟠 até 30 · 🔴 vencido.</p>
+        </div>
+
+        <div class="ajuda-secao">
+          <h4>🩺 Pacientes</h4>
+          <p>Cadastre e gerencie o prontuário dos pacientes. Clique em 📋 para acessar o histórico clínico completo de cada paciente.</p>
+        </div>
+
+        <div class="ajuda-secao">
+          <h4>📜 Histórico Clínico</h4>
+          <p>Registre consultas com anamnese, avaliação, prescrição, exames e procedimentos. Ao adicionar materiais consumidos, o estoque é baixado automaticamente via FIFO.</p>
+        </div>
+
+        <div class="ajuda-secao">
+          <h4>🧾 Relatórios</h4>
+          <p>Gere relatórios de estoque, consultas e materiais consumidos por período. Os relatórios podem ser exportados em PDF ou Excel diretamente pelo botão de exportação.</p>
+        </div>
+
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn" id="btn-fechar-ajuda">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script type="module" src="js/app.js"></script>
+
+</body>
+</html>

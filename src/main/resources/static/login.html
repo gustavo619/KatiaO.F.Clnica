@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entrar — Clínica Estoque</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background: linear-gradient(160deg, var(--pink-50) 0%, var(--gray-50) 55%, var(--gray-100) 100%);
+  }
+  .login-card {
+    width: 100%;
+    max-width: 380px;
+    background: #fff;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    padding: 36px 32px;
+    border: 1px solid var(--gray-200);
+  }
+  .login-logo {
+    width: 56px; height: 56px;
+    border-radius: var(--radius-md);
+    background: linear-gradient(135deg, var(--pink-400), var(--pink-600));
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 18px;
+  }
+  .login-logo svg { width: 30px; height: 30px; fill: #fff; }
+  .login-title { text-align: center; font-size: 1.3rem; font-weight: 800; color: var(--gray-900); }
+  .login-subtitle { text-align: center; font-size: .85rem; color: var(--gray-500); margin-top: 4px; margin-bottom: 28px; }
+  .login-form { display: flex; flex-direction: column; gap: 16px; }
+  .login-btn { width: 100%; justify-content: center; padding: 11px; font-size: .9rem; }
+  .login-hint { margin-top: 20px; padding: 12px; background: var(--pink-50); border-radius: var(--radius-sm); font-size: .75rem; color: var(--gray-600); text-align: center; }
+  .login-error { display: none; background: var(--danger-bg); color: var(--danger); padding: 10px 14px; border-radius: var(--radius-sm); font-size: .82rem; }
+  .login-error.visible { display: block; }
+</style>
+</head>
+<body>
+
+  <div class="login-card">
+    <div class="login-logo">
+      <svg viewBox="0 0 24 24"><path d="M19 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V5a2 2 0 00-2-2zM9 9h6M9 13h6M9 17h3" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+    </div>
+    <div class="login-title">Clínica Estoque</div>
+    <div class="login-subtitle">Entre com suas credenciais para continuar</div>
+
+    <div class="login-error" id="login-error"></div>
+
+    <form class="login-form" id="login-form">
+      <div class="form-group">
+        <label for="email">E-mail</label>
+        <input type="email" id="email" placeholder="seuemail@clinica.com" required autocomplete="username">
+      </div>
+      <div class="form-group">
+        <label for="senha">Senha</label>
+        <input type="password" id="senha" placeholder="••••••••" required autocomplete="current-password">
+      </div>
+      <button type="submit" class="btn btn-primary login-btn" id="btn-entrar">Entrar</button>
+    </form>
+
+    <div class="login-hint">
+      Admin: admin@clinica.com · Senha: Admin@123
+    </div>
+  </div>
+
+  <script type="module">
+    import { authApi } from './js/api.js';
+    import { salvarSessao, consumirMotivoLogoutExpirado } from './js/auth.js';
+
+    const form = document.getElementById('login-form');
+    const erroBox = document.getElementById('login-error');
+    const btn = document.getElementById('btn-entrar');
+
+    // Se já estiver logado, vai direto pro dashboard
+    if (localStorage.getItem('token')) {
+      window.location.href = 'estoque.html';
+    }
+
+    // Se chegou aqui porque a sessão de 2h venceu (ou o backend rejeitou o
+    // token expirado), mostra isso claramente em vez de deixar o formulário
+    // "mudo" sobre o motivo.
+    if (consumirMotivoLogoutExpirado()) {
+      erroBox.textContent = 'Sua sessão expirou por segurança. Faça login novamente.';
+      erroBox.classList.add('visible');
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      erroBox.classList.remove('visible');
+      btn.textContent = 'Entrando...';
+      btn.disabled = true;
+
+      try {
+        const email = document.getElementById('email').value.trim();
+        const senha = document.getElementById('senha').value;
+        const dados = await authApi.login(email, senha);
+        salvarSessao(dados);
+        window.location.href = 'estoque.html';
+      } catch (err) {
+        erroBox.textContent = err.message || 'Não foi possível entrar. Verifique suas credenciais.';
+        erroBox.classList.add('visible');
+        btn.textContent = 'Entrar';
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
